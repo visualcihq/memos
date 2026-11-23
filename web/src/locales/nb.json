@@ -1408,6 +1408,7 @@
     "place-placeholder": "Velg et punkt først."
   },
   "calendar": {
+    "more-memos": "+{{count}} til",
     "new-memo-on-day": "Nytt notat denne dagen",
     "next-year": "Neste år",
     "no-memos-on-day": "Ingen notater denne dagen",

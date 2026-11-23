@@ -1408,6 +1408,7 @@
     "place-placeholder": "Valitse ensin sijainti."
   },
   "calendar": {
+    "more-memos": "+{{count}} lisää",
     "new-memo-on-day": "Uusi muistio tänä päivänä",
     "next-year": "Ensi vuonna",
     "no-memos-on-day": "Ei muistioita tänä päivänä",
