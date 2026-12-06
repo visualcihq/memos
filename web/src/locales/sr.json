@@ -1412,6 +1412,7 @@
     "place-placeholder": "Прво изаберите положај."
   },
   "calendar": {
+    "more-memos": "још {{count}}",
     "new-memo-on-day": "Нова белешка на данашњи дан",
     "next-year": "Следећа година",
     "no-memos-on-day": "Нема белешки овог дана",

@@ -1416,6 +1416,7 @@
     "place-placeholder": "Najpierw wybierz położenie."
   },
   "calendar": {
+    "more-memos": "+{{count}} więcej",
     "new-memo-on-day": "Nowa notatka z tego dnia",
     "next-year": "Następny rok",
     "no-memos-on-day": "Brak notatek w tym dniu",

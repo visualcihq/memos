@@ -1412,6 +1412,7 @@
     "place-placeholder": "Vispirms izvēlieties punktu."
   },
   "calendar": {
+    "more-memos": "vēl {{count}}",
     "new-memo-on-day": "Jauna piezīme šajā dienā",
     "next-year": "Nākamgad",
     "no-memos-on-day": "Šajā dienā nav piezīmju",
