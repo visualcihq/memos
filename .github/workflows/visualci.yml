@@ -1,0 +1,58 @@
+name: VisualCI
+
+# Builds Memos, starts it on an empty data directory, adds a month of example
+# memos, screenshots the timeline and the calendar at desktop and phone widths
+# in light and dark, and sends the screenshots to VisualCI, which shows the
+# screens a pull request changes for review.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visualci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - uses: ./.github/actions/setup-go
+      - uses: ./.github/actions/setup-web
+      - name: Build the web app into the server
+        working-directory: web
+        run: pnpm release
+      - name: Build and start Memos
+        run: |
+          go build -o /tmp/memos ./cmd/memos
+          mkdir -p /tmp/memos-data
+          nohup /tmp/memos --port 8081 --data /tmp/memos-data --rate-limit=false > /tmp/memos.log 2>&1 &
+          up() { node -e 'fetch("http://localhost:8081/healthz").then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))'; }
+          for i in $(seq 1 60); do up && break; sleep 1; done
+          up || (cat /tmp/memos.log; exit 1)
+      - name: Add the example memos
+        run: node scripts/visualci/seed.mjs http://localhost:8081
+      - name: Screenshot the timeline and the calendar
+        run: |
+          mkdir -p /tmp/pw && cp scripts/visualci/shoot.mjs /tmp/pw/
+          cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.65.2 >/dev/null
+          node /tmp/pw/shoot.mjs http://localhost:8081 "$GITHUB_WORKSPACE/visualci-out"
+        env:
+          HOME: /root
+      - if: failure()
+        run: tail -100 /tmp/memos.log
+      - uses: DocSpring/visualci/clients/github-action@v0.2.33
+        with:
+          token: ${{ secrets.VISUALCI_TOKEN }}
+          upload: visualci-out
