@@ -1416,7 +1416,6 @@
     "place-placeholder": "Najprv vyberte polohu."
   },
   "calendar": {
-    "more-memos": "ešte {{count}}",
     "new-memo-on-day": "Nová poznámka v tento deň",
     "next-year": "Budúci rok",
     "no-memos-on-day": "Žiadne poznámky v tento deň",

@@ -1412,7 +1412,6 @@
     "place-placeholder": "בחרו נקודה תחילה."
   },
   "calendar": {
-    "more-memos": "עוד {{count}}",
     "new-memo-on-day": "תזכיר חדש ביום זה",
     "next-year": "בשנה הבאה",
     "no-memos-on-day": "אין תזכירים ביום זה",

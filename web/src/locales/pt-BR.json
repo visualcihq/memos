@@ -1374,7 +1374,6 @@
     "place-placeholder": "Escolha uma posição primeiro."
   },
   "calendar": {
-    "more-memos": "mais {{count}}",
     "new-memo-on-day": "Novo memorando neste dia",
     "next-year": "Próximo ano",
     "no-memos-on-day": "Nenhum memorando neste dia",

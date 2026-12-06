@@ -1372,7 +1372,6 @@
     "place-placeholder": "먼저 위치를 선택하세요."
   },
   "calendar": {
-    "more-memos": "{{count}}개 더",
     "new-memo-on-day": "오늘 새 메모가 있습니다.",
     "next-year": "내년",
     "no-memos-on-day": "이 날에는 메모가 없습니다.",

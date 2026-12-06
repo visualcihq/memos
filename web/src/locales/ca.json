@@ -1409,7 +1409,6 @@
     "place-placeholder": "Primer tria una posició."
   },
   "calendar": {
-    "more-memos": "+{{count}} més",
     "new-memo-on-day": "Nova nota en aquest dia",
     "next-year": "L'any que ve",
     "no-memos-on-day": "No hi ha notes aquest dia",

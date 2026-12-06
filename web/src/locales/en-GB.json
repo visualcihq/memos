@@ -1344,7 +1344,6 @@
     "place-placeholder": "Choose a position first."
   },
   "calendar": {
-    "more-memos": "+{{count}} more",
     "new-memo-on-day": "New memo on this day",
     "next-year": "Next year",
     "no-memos-on-day": "No memos on this day",

@@ -1408,7 +1408,6 @@
     "place-placeholder": "Valige kõigepealt asukoht."
   },
   "calendar": {
-    "more-memos": "+{{count}} veel",
     "new-memo-on-day": "Uus memo sel päeval",
     "next-year": "Järgmisel aastal",
     "no-memos-on-day": "Sel päeval memosid pole",

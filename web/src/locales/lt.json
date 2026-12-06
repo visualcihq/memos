@@ -1416,7 +1416,6 @@
     "place-placeholder": "Pirmiausia pasirinkite tašką."
   },
   "calendar": {
-    "more-memos": "dar {{count}}",
     "new-memo-on-day": "Naujas priminimas šią dieną",
     "next-year": "Kitais metais",
     "no-memos-on-day": "Šią dieną priminimų nėra",
